@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+android:width="108dp"
+android:height="108dp"
+android:viewportWidth="108"
+android:viewportHeight="108">
+
+<!-- Rear wheel -->
+<path
+    android:fillColor="#00000000"
+    android:strokeColor="#FFFFFF"
+    android:strokeWidth="3.5"
+    android:pathData="M31,66 A11,11 0 1,1 30.99,66" />
+
+<!-- Front wheel -->
+<path
+    android:fillColor="#00000000"
+    android:strokeColor="#FFFFFF"
+    android:strokeWidth="3.5"
+    android:pathData="M67,66 A11,11 0 1,1 66.99,66" />
+
+<!-- Bicycle frame (seat tube, chainstay, top tube, down tube, fork) -->
+<path
+    android:fillColor="#00000000"
+    android:strokeColor="#38BDF8"
+    android:strokeWidth="3.5"
+    android:strokeLineCap="round"
+    android:strokeLineJoin="round"
+    android:pathData="M31,66 L49,66 L42,46 L61,46 L49,66 M42,46 L38,46 M61,46 L59,39 L64,39 M61,46 L67,66" />
+
+<!-- Sound waves rising above the bike -->
+<path
+    android:fillColor="#00000000"
+    android:strokeColor="#FBBF24"
+    android:strokeWidth="3.2"
+    android:strokeLineCap="round"
+    android:pathData="M73,33 C76,36 76,42 73,45 M78,28 C83,34 83,44 78,50 M83,24 C90,32 90,46 83,54" />
+</vector>

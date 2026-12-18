@@ -1,10 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-feature android:name="android.hardware.camera.front" android:required="true" />
     <uses-permission android:name="android.permission.CAMERA" />
 
-    <application
+    <application android:roundIcon="@mipmap/ic_launcher_round" android:icon="@mipmap/ic_launcher"
         android:allowBackup="true"
         android:label="BikeGesture HCI"
         android:theme="@style/Theme.Material3.DayNight.NoActionBar">
@@ -34,3 +34,4 @@
 
     </application>
 </manifest>
+

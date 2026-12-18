@@ -1,4 +1,4 @@
-﻿package com.example.bikegesture
+package com.example.bikegesture
 
 import android.content.Context
 import android.media.AudioManager
@@ -17,14 +17,15 @@ class OralGestureController(
     private var puckerStart = 0L
     private var lastVolumeStepTime = 0L
 
-    // Responsive tuning for comfortable riding evaluation
     private val JAW_TRIGGER_THRESHOLD = 0.42f
     private val JAW_RELEASE_THRESHOLD = 0.30f
     private val PUCKER_TRIGGER_THRESHOLD = 0.55f
     private val PUCKER_RELEASE_THRESHOLD = 0.40f
 
-    private val DWELL_TIME_MS = 180L
+    // Matched cadence (~5% / 1-step per interval) for smooth volume control while riding
+    private val DWELL_TIME_MS = 120L
     private val VOLUME_STEP_INTERVAL_MS = 550L
+    private val VOLUME_UP_STEPS = 1
 
     fun processBlendshapes(blendshapes: Map<String, Float>) {
         val now = SystemClock.uptimeMillis()
@@ -32,7 +33,6 @@ class OralGestureController(
         val jawOpen = blendshapes["jawOpen"] ?: 0f
         val mouthPucker = blendshapes["mouthPucker"] ?: 0f
 
-        // Reset immediately on release (hysteresis prevents double-trigger jitter)
         if (jawOpen < JAW_RELEASE_THRESHOLD) {
             jawOpenStart = 0L
         }
@@ -40,17 +40,20 @@ class OralGestureController(
             puckerStart = 0L
         }
 
-        // 1. MOUTH OPEN -> Volume Up (high sensitivity)
+        // 1. MOUTH OPEN -> Volume Up (~5% per step, matching Volume Down cadence)
         if (jawOpen >= JAW_TRIGGER_THRESHOLD && mouthPucker < 0.35f) {
             if (jawOpenStart == 0L) jawOpenStart = now
             if (now - jawOpenStart >= DWELL_TIME_MS && now - lastVolumeStepTime >= VOLUME_STEP_INTERVAL_MS) {
-                audioManager.adjustStreamVolume(
-                    AudioManager.STREAM_MUSIC,
-                    AudioManager.ADJUST_RAISE,
-                    AudioManager.FLAG_SHOW_UI
-                )
+                repeat(VOLUME_UP_STEPS) { idx ->
+                    val flags = if (idx == VOLUME_UP_STEPS - 1) AudioManager.FLAG_SHOW_UI else 0
+                    audioManager.adjustStreamVolume(
+                        AudioManager.STREAM_MUSIC,
+                        AudioManager.ADJUST_RAISE,
+                        flags
+                    )
+                }
                 playBeep(ToneGenerator.TONE_PROP_ACK)
-                onStatusUpdate(String.format(Locale.US, "ACTION: VOLUME UP (Jaw %.2f)", jawOpen))
+                onStatusUpdate(String.format(Locale.US, "ACTION: VOLUME UP ~5%% (Jaw %.2f)", jawOpen))
                 lastVolumeStepTime = now
             }
             return
@@ -73,7 +76,7 @@ class OralGestureController(
     }
 
     private fun playBeep(toneType: Int) {
-        toneGen.startTone(toneType, 100)
+        toneGen.startTone(toneType, 90)
     }
 
     fun release() {
